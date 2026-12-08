@@ -1,0 +1,232 @@
+{
+ "titulo": "Programação de CAPA",
+ "fonte": "Levantamento dos trechos que necessitam de recapeamento asfáltico em virtude das patologias de trincas, tapa-buracos e trilhas de roda (BR-226, contrato 14 00515/2024)",
+ "obs": "Lado não informado no levantamento: tratado como pista inteira. Estimativa do levantamento: largura de 7,00 m e espessura de 3 cm compactado, total de 46.791 m, 9.826,11 m³ e 23.337,01 t de CBUQ.",
+ "trechos": [
+  {
+   "segmento": 1,
+   "kmInicial": 339.011,
+   "estacaInicial": 16951,
+   "kmFinal": 351.1,
+   "estacaFinal": 17555,
+   "lado": "D/E",
+   "extensao": 12089
+  },
+  {
+   "segmento": 2,
+   "kmInicial": 351.915,
+   "estacaInicial": 17596,
+   "kmFinal": 356.873,
+   "estacaFinal": 17844,
+   "lado": "D/E",
+   "extensao": 4958
+  },
+  {
+   "segmento": 3,
+   "kmInicial": 357.638,
+   "estacaInicial": 17882,
+   "kmFinal": 358.807,
+   "estacaFinal": 17940,
+   "lado": "D/E",
+   "extensao": 1169
+  },
+  {
+   "segmento": 4,
+   "kmInicial": 358.162,
+   "estacaInicial": 17908,
+   "kmFinal": 358.807,
+   "estacaFinal": 17940,
+   "lado": "D/E",
+   "extensao": 645
+  },
+  {
+   "segmento": 5,
+   "kmInicial": 359.585,
+   "estacaInicial": 17979,
+   "kmFinal": 361.975,
+   "estacaFinal": 18099,
+   "lado": "D/E",
+   "extensao": 2390
+  },
+  {
+   "segmento": 6,
+   "kmInicial": 362.853,
+   "estacaInicial": 18143,
+   "kmFinal": 363.381,
+   "estacaFinal": 18169,
+   "lado": "D/E",
+   "extensao": 528
+  },
+  {
+   "segmento": 7,
+   "kmInicial": 363.5,
+   "estacaInicial": 18175,
+   "kmFinal": 365.117,
+   "estacaFinal": 18256,
+   "lado": "D/E",
+   "extensao": 1617
+  },
+  {
+   "segmento": 8,
+   "kmInicial": 365.36,
+   "estacaInicial": 18268,
+   "kmFinal": 366.214,
+   "estacaFinal": 18311,
+   "lado": "D/E",
+   "extensao": 854
+  },
+  {
+   "segmento": 9,
+   "kmInicial": 367.52,
+   "estacaInicial": 18376,
+   "kmFinal": 369.355,
+   "estacaFinal": 18468,
+   "lado": "D/E",
+   "extensao": 1835
+  },
+  {
+   "segmento": 10,
+   "kmInicial": 371.345,
+   "estacaInicial": 18567,
+   "kmFinal": 371.53,
+   "estacaFinal": 18577,
+   "lado": "D/E",
+   "extensao": 185
+  },
+  {
+   "segmento": 11,
+   "kmInicial": 371.98,
+   "estacaInicial": 18599,
+   "kmFinal": 372.04,
+   "estacaFinal": 18602,
+   "lado": "D/E",
+   "extensao": 60
+  },
+  {
+   "segmento": 12,
+   "kmInicial": 372.945,
+   "estacaInicial": 18647,
+   "kmFinal": 373.89,
+   "estacaFinal": 18695,
+   "lado": "D/E",
+   "extensao": 945
+  },
+  {
+   "segmento": 13,
+   "kmInicial": 377.425,
+   "estacaInicial": 18871,
+   "kmFinal": 377.695,
+   "estacaFinal": 18885,
+   "lado": "D/E",
+   "extensao": 270
+  },
+  {
+   "segmento": 14,
+   "kmInicial": 377.988,
+   "estacaInicial": 18899,
+   "kmFinal": 388.11,
+   "estacaFinal": 19406,
+   "lado": "D/E",
+   "extensao": 10122
+  },
+  {
+   "segmento": 15,
+   "kmInicial": 381.43,
+   "estacaInicial": 19072,
+   "kmFinal": 381.5,
+   "estacaFinal": 19075,
+   "lado": "D/E",
+   "extensao": 70
+  },
+  {
+   "segmento": 16,
+   "kmInicial": 384.1,
+   "estacaInicial": 19205,
+   "kmFinal": 384.23,
+   "estacaFinal": 19212,
+   "lado": "D/E",
+   "extensao": 130
+  },
+  {
+   "segmento": 17,
+   "kmInicial": 394.718,
+   "estacaInicial": 19736,
+   "kmFinal": 394.985,
+   "estacaFinal": 19749,
+   "lado": "D/E",
+   "extensao": 267
+  },
+  {
+   "segmento": 18,
+   "kmInicial": 399.165,
+   "estacaInicial": 19958,
+   "kmFinal": 399.76,
+   "estacaFinal": 19988,
+   "lado": "D/E",
+   "extensao": 595
+  },
+  {
+   "segmento": 19,
+   "kmInicial": 400.618,
+   "estacaInicial": 20031,
+   "kmFinal": 400.83,
+   "estacaFinal": 20042,
+   "lado": "D/E",
+   "extensao": 212
+  },
+  {
+   "segmento": 20,
+   "kmInicial": 402.0,
+   "estacaInicial": 20100,
+   "kmFinal": 402.36,
+   "estacaFinal": 20118,
+   "lado": "D/E",
+   "extensao": 360
+  },
+  {
+   "segmento": 21,
+   "kmInicial": 403.62,
+   "estacaInicial": 20181,
+   "kmFinal": 403.88,
+   "estacaFinal": 20194,
+   "lado": "D/E",
+   "extensao": 260
+  },
+  {
+   "segmento": 22,
+   "kmInicial": 404.68,
+   "estacaInicial": 20234,
+   "kmFinal": 404.83,
+   "estacaFinal": 20242,
+   "lado": "D/E",
+   "extensao": 150
+  },
+  {
+   "segmento": 23,
+   "kmInicial": 405.215,
+   "estacaInicial": 20261,
+   "kmFinal": 405.35,
+   "estacaFinal": 20268,
+   "lado": "D/E",
+   "extensao": 135
+  },
+  {
+   "segmento": 24,
+   "kmInicial": 405.52,
+   "estacaInicial": 20276,
+   "kmFinal": 408.02,
+   "estacaFinal": 20401,
+   "lado": "D/E",
+   "extensao": 2500
+  },
+  {
+   "segmento": 25,
+   "kmInicial": 405.49,
+   "estacaInicial": 20275,
+   "kmFinal": 409.935,
+   "estacaFinal": 20497,
+   "lado": "D/E",
+   "extensao": 4445
+  }
+ ]
+}

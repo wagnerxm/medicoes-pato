@@ -514,6 +514,11 @@ tbody tr:hover td:first-child,tbody tr.hi td:first-child{box-shadow:inset 2px 0 
 .pdfm b{display:block;font-size:.74rem;}.pdfm small{display:block;font-size:.62rem;color:var(--tx3);margin-top:.1rem;}
 .pdfm p{font-size:.6rem;color:var(--tx3);padding:.35rem .6rem .25rem;border-top:1px solid var(--bdl);margin-top:.2rem;}
 @media(max-width:640px){.pdfm{left:0;right:auto;width:min(270px,calc(100vw - 24px));}}
+/* Programação de CAPA: laranja translúcido com contorno tracejado, por cima das faixas executadas */
+.pg{position:absolute;top:20px;height:120px;background:rgba(249,115,22,.38);border:1.5px dashed rgba(234,88,12,.95);border-radius:2px;cursor:pointer;z-index:5;min-width:3px;touch-action:manipulation;}
+.pg.pg-e{top:20px;height:60px;}.pg.pg-d{top:80px;height:60px;}
+.pg:hover{background:rgba(249,115,22,.55);z-index:8;}
+.pg.act{background:rgba(249,115,22,.6);outline:2px solid var(--ac2);outline-offset:1px;z-index:9;}
 </style>
 </head>
 <body>
@@ -682,7 +687,8 @@ tbody tr:hover td:first-child,tbody tr.hi td:first-child{box-shadow:inset 2px 0 
     if(!id)return tela('Escolha o contrato',lista(cts));
     if(!/^[A-Za-z0-9_-]{1,64}$/.test(id)||!cts.some(c=>c.id===id))return tela('Contrato não encontrado','<p>Não existe o contrato “'+esc(id)+'”. Contratos disponíveis:</p>'+lista(cts));
     const base='contratos/'+id+'/';
-    const [cad,dados,geo]=await Promise.all([lerJson(base+'cadastro.json'),lerJson(base+'dados.json'),lerJson(base+'geo.json').catch(e=>e.status===404?[]:Promise.reject(e))]);
+    const [cad,dados,geo,prog]=await Promise.all([lerJson(base+'cadastro.json'),lerJson(base+'dados.json'),lerJson(base+'geo.json').catch(e=>e.status===404?[]:Promise.reject(e)),lerJson(base+'programacao.json').catch(e=>e.status===404?null:Promise.reject(e))]);
+    window.PROGD=prog; /* programação de CAPA (opcional) */
     const nd=normaliza(dados);
     if(nd.erros.length)return tela('Dados com problema','<p>Corrija em <b>'+esc(base)+'dados.json</b>:</p><ul>'+nd.erros.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>');
     if(!(cad.kmFinal>cad.kmInicial))return tela('Cadastro com problema','<p><b>'+esc(base)+'cadastro.json</b>: kmInicial e kmFinal devem existir e kmFinal ser maior.</p>');
@@ -698,7 +704,7 @@ tbody tr:hover td:first-child,tbody tr.hi td:first-child{box-shadow:inset 2px 0 
     const la=cad.linkAnterior;if(la&&la.url){const a=$('hAnt');a.href=la.url;a.title=la.titulo||'';a.querySelector('.x-d').textContent=la.texto||'Voltar';a.querySelector('.x-m').textContent=la.textoCurto||la.texto||'Voltar';a.hidden=false;}
     $('ftTxt').innerHTML=[cad.fonteDados?esc(cad.fonteDados):'','Contrato '+esc(cad.contrato||id)+(br?' — '+esc(br):''),cad.sigla?esc(cad.sigla):''].filter(Boolean).join(' <span>&middot;</span> ');
     if(cts.length>1){const s=$('ctSel');s.innerHTML=cts.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===id?' selected':'')+'>'+esc(c.nome||c.id)+'</option>').join('');s.onchange=()=>{location.search='?contrato='+encodeURIComponent(s.value);};s.hidden=false;}
-    const sc=document.createElement('script');sc.src='app.js';
+    const sc=document.createElement('script');sc.src='app.js?v=20261208a'; /* troque o v= a cada mudança no app.js */
     sc.onload=()=>$('carga').remove();
     sc.onerror=()=>tela('Falha ao iniciar','<p>Não foi possível carregar <b>app.js</b>.</p>');
     document.body.appendChild(sc);
@@ -709,6 +715,6 @@ tbody tr:hover td:first-child,tbody tr.hi td:first-child{box-shadow:inset 2px 0 
   });
 })();
 </script>
-<script src="pdf.js?v=20261118h"></script>
+<script src="pdf.js?v=20261208a"></script>
 </body>
 </html>

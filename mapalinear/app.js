@@ -42,7 +42,9 @@ const LAYS=[
   {id:'rl',nm:'Reparo localizado',cor:'#F59E0B',k:'p'},
   {id:'rp',nm:'Remendo profundo',cor:'#EF4444',k:'p'},
   {id:'cd',nm:'Correção de defeitos',cor:'#38BDF8',k:'p'},
-].filter(l=>!(ATERRO_COMO_RP&&l.id==='ater'));
+].filter(l=>!(ATERRO_COMO_RP&&l.id==='ater'))
+ /* Programação de CAPA (levantamento dos trechos a recapear, contratos/<id>/programacao.json, opcional) */
+ .concat(window.PROGD&&(PROGD.trechos||[]).length?[{id:'prog',nm:PROGD.titulo||'Programação de CAPA',cor:'#F97316',k:'g'}]:[]);
 const LM={};LAYS.forEach(l=>LM[l.id]=l);
 const BORD=['rec','fres','ater','capa']; /* ordem de desenho das faixas: o revestimento fica por cima */
 
@@ -92,6 +94,12 @@ if(ATERRO_COMO_RP)ATE.forEach((a,i)=>{
     m0,m1:m0+ext,km0:m0/1000,km1:(m0+ext)/1000,lay:'rp',dt:day(data),mi:mAbs(data)-M0,fo:0,fc:0});
 });
 PT.forEach(p=>IT[p.k]=p);BANDS.forEach(b=>IT[b.k]=b);
+
+/* Programação de CAPA: trechos levantados para recapear. Não é serviço executado: fica fora dos totais, da tabela,
+   das análises e do filtro de período; aparece em laranja translúcido, por cima, com contorno tracejado */
+const PROG=((window.PROGD&&PROGD.trechos)||[]).map((t,i)=>({k:'g'+i,lay:'prog',seg:t.segmento,km0:t.kmInicial,km1:t.kmFinal,m0:t.kmInicial*1000,m1:t.kmFinal*1000,
+  ext:(t.kmFinal-t.kmInicial)*1000,side:t.lado||'D/E',ei:t.estacaInicial,ef:t.estacaFinal}));
+PROG.forEach(g=>IT[g.k]=g);
 
 /* ═══════════ Análise: sobreposição e reparo sobre revestimento ═══════════
    Estaca arredondada (inteira) só localiza o reparo dentro de ~20 m: nesses casos a sobreposição é "possível", não certa. */
@@ -166,6 +174,13 @@ function render(){
     h+=`<div class="sg${sc}${nl}${b.k===ak?' act':''}" data-k="${b.k}" style="left:${x}px;width:${w}px;background:${LM[b.lay].cor};--sc:${LM[b.lay].cor}"></div>`;
   }));
 
+
+  /* programação de CAPA: por cima das faixas, translúcida, sem filtro de período */
+  if(!hid.has('prog'))PROG.forEach(g=>{
+    if(sf&&g.side===({D:'E',E:'D'}[sf]))return;
+    const x=km2px(g.km0),w=Math.max(g.ext/1000*pk,3),sc=g.side==='D'?' pg-d':g.side==='E'?' pg-e':'';
+    h+=`<div class="pg${sc}${g.k===ak?' act':''}" data-k="${g.k}" style="left:${x}px;width:${w}px"></div>`;
+  });
   /* reparos: um retângulo por reparo, mais novos por cima. Posição transversal não consta nas MCs: centro da faixa do lado */
   PT.filter(vis).sort((a,b)=>a.dt-b.dt).forEach(p=>{
     const x=km2px(p.km0),w=Math.max(p.ext/1000*pk,2);
@@ -230,7 +245,7 @@ function kpis(){
 }
 function chipCounts(){
   LAYS.forEach(l=>{
-    const n=(l.k==='p'?PT:BANDS).filter(x=>x.lay===l.id&&inRange(x)).length;
+    const n=(l.k==='p'?PT:l.k==='g'?PROG:BANDS).filter(x=>x.lay===l.id&&(l.k==='g'||inRange(x))).length;
     const c=document.querySelector(`.chip[data-cat="${l.id}"] .chip-n`);if(c)c.textContent=fm(n);
   });
 }
@@ -309,7 +324,10 @@ function showCard(it){
   const r=(l,v,t)=>{const w=l.length>10||String(v).replace(/<[^>]*>/g,'').length>8?' fc-w':'';return `<div class="fc-l${w}">${l}</div><div class="fc-v${t?' tx':''}${w}">${v}</div>`;};
   const sep='<div class="fc-sep"></div>';
   let hd,desc,grid;
-  if(!isP){
+  if(it.lay==='prog'){
+    hd=`Levantamento · Segmento ${it.seg}`;desc='Trecho programado para recapeamento (CAPA), ainda não executado';
+    grid=r('KM',`${fK(it.km0)} → ${fK(it.km1)}`)+r('Estacas',`${fm(it.ei)} → ${fm(it.ef)}`)+r('Extensão',`${fm(it.ext,0)} m`)+sep+r('Lado',sideNm(it.side),true);
+  }else if(!isP){
     hd=`MP ${it.mp} · Item ${it.item}`;desc=it.desc;
     grid=r('Data',fD(it.data),true)+sep+r('KM',`${fK(it.km0)} → ${fK(it.km1)}`)+r('Estacas',`${fEstM(it.m0)} → ${fEstM(it.m1)}`)+r('Extensão',`${fm(it.ext,0)} m`)+sep;
     if(it.larg)grid+=r('Largura',`${fm(it.larg,2)} m`);
@@ -388,6 +406,7 @@ function rMM(){
     const y=p.side==='D'?H*.5:p.side==='E'?H*.1:H*.1,hh=p.side==='D'||p.side==='E'?H*.4:H*.8;
     cx.fillRect(((p.km0-KM0)/LEN)*W,y,Math.max(((p.km1-p.km0)/LEN)*W,.7),hh);
   });
+  if(!hid.has('prog'))PROG.forEach(g=>{cx.fillStyle='#F97316';cx.globalAlpha=.55;cx.fillRect(((g.km0-KM0)/LEN)*W,H*.1,Math.max(((g.km1-g.km0)/LEN)*W,.5),H*.8);});
   cx.globalAlpha=1;
   updateMMView();
 }
@@ -561,14 +580,14 @@ window.addEventListener('resize',()=>{render();fitMap();});
 function tapItem(it){
   if(!it)return;
   if(asg&&asg.k===it.k){hideCardNow();return;}
-  showCard(it);filterTableByCat(it.lay);
+  showCard(it);if(it.lay!=='prog')filterTableByCat(it.lay);
 }
 /* Zoom no item e abre o card (usado pela tabela e pelas listas do card) */
 function focusItem(it){
   const mid=(it.km0+it.km1)/2,span=it.k[0]==='p'?.5:Math.max((it.km1-it.km0)*4,10),vpW=scrollEl.clientWidth;
   pk=Math.min((vpW-MAP_PAD*2)/span,PK_MAX);
   if(hid.has(it.lay)){hid.delete(it.lay);document.querySelector(`.chip[data-cat="${it.lay}"]`).classList.remove('off');}
-  if(!inRange(it)){mFrom=0;mTo=NM-1;document.getElementById('mFrom').value=0;document.getElementById('mTo').value=NM-1;}
+  if(it.lay!=='prog'&&!inRange(it)){mFrom=0;mTo=NM-1;document.getElementById('mFrom').value=0;document.getElementById('mTo').value=NM-1;}
   render();scrollEl.scrollLeft=km2px(mid)-vpW/2;
   requestAnimationFrame(()=>requestAnimationFrame(()=>showCard(it)));
 }
@@ -701,6 +720,7 @@ document.getElementById('tb').addEventListener('click',e=>{
   const maxA=ATE.reduce((m,a)=>a[7]>m[7]?a:m,[0,'',0,'',0,0,0,0]),altA=Math.max(0,...ATE.map(a=>a[6]));
   const n=[
     ATERRO_COMO_RP&&ATE.length?`Provisório: os ${ATE.length} registros de ${descDe('ATERRO').toLowerCase()}${ITEM_ATE?` (item ${ITEM_ATE})`:''}, antes “troca de solo”, estão tratados como remendo profundo, com a altura do aterro no lugar da espessura. Marcados com “${ITEM_ATE?'item '+ITEM_ATE+' · ':''}aterro” na tabela. Altura de até ${fm(altA,1)} m (maior volume: ${fm(maxA[7])} m³ em ${fD(maxA[1])}, estaca ${fm(maxA[2])}), bem além de um remendo de pavimento.`:'',
+    PROG.length?`Programação de CAPA: ${PROG.length} segmentos do levantamento dos trechos a recapear (${fm(PROG.reduce((s,g)=>s+g.ext,0))} m), em laranja translúcido. Não é serviço executado e não entra nos totais. ${PROGD.obs||''}`:'',
     ...(CAD.notas||[]),
     `Estaca: quando a medição informa só a estaca inteira, a posição vale ±20 m. Por isso a sobreposição só é “certa” quando os dois reparos têm posição exata; nos demais casos é “possível”.`,
     `Desenho: o reparo parte da estaca informada e cresce no sentido do KM. A posição na largura da pista não consta nas medições, então o retângulo fica no centro da faixa do lado informado.`,
